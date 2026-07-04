@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">راهنمای نگهداری | آشیانه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Yektanet -->
+<script>
+!function(e,t,n){e.yektanetAnalyticsObject=n,e[n]=e[n]||function(){e[n].q.push(arguments)},e[n].q=e[n].q||[];var a=t.getElementsByTagName("head")[0],r=new Date,c="https://cdn.yektanet.com/superscript/9JuMXBFa/native-bazarparande-47035/yn_pub.js?v="+r.getFullYear().toString()+"0"+r.getMonth()+"0"+r.getDate()+"0"+r.getHours(),s=t.createElement("link");s.rel="preload",s.as="script",s.href=c,a.appendChild(s);var l=t.createElement("script");l.async=!0;l.src=c;a.appendChild(l)}(window,document,"yektanet");
+</script>
+<style>
+  .article-body{ max-width: 68ch; margin: 0 auto; padding: 10px 0 40px; }
+  .article-body h1{ font-size:1.9rem; color:var(--petrol); }
+  .article-body .meta{ color:#807e75; font-size:.85rem; margin-bottom:20px; }
+  .article-body p{ font-size:1.02rem; }
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="container">
+  <div class="breadcrumb"><a href="index.html">خانه</a> / <a href="articles.html">راهنمای نگهداری</a> / <span id="crumb">مقاله</span></div>
+
+  <article class="article-body" id="article-body"></article>
+
+  <!-- جایگاه تبلیغ در صفحه مقاله -->
+  <div class="ad-slot ad-mid">
+    <span>جایگاه تبلیغ — صفحه مقاله<br>کد تبلیغ یکتانت مربوط به این جایگاه را اینجا قرار دهید</span>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><h2>سایر راهنماها</h2></div>
+    <div class="article-grid" id="more-grid"></div>
+  </section>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderHeader('articles');
+  renderFooter();
+
+  const id = Number(getParam('id'));
+  const item = ARTICLES.find(a => a.id === id) || ARTICLES[0];
+  const cat = catBySlug(item.category);
+
+  document.getElementById('page-title').textContent = item.title + ' | آشیانه';
+  document.getElementById('crumb').textContent = item.title;
+
+  document.getElementById('article-body').innerHTML = `
+    <span class="tag">${item.tag} · ${cat ? cat.title : ''}</span>
+    <h1>${item.title}</h1>
+    <div class="meta">مرجع: تیم آشیانه</div>
+    <p>${item.body}</p>
+  `;
+
+  document.getElementById('more-grid').innerHTML =
+    ARTICLES.filter(a => a.id !== item.id).map(articleCardHtml).join('');
+</script>
+</body>
+</html>

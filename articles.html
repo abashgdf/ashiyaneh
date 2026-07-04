@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>راهنمای نگهداری پرندگان | آشیانه</title>
+<meta name="description" content="مقالات و راهنمای نگهداری، تغذیه و پرورش پرندگان زینتی.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Yektanet -->
+<script>
+!function(e,t,n){e.yektanetAnalyticsObject=n,e[n]=e[n]||function(){e[n].q.push(arguments)},e[n].q=e[n].q||[];var a=t.getElementsByTagName("head")[0],r=new Date,c="https://cdn.yektanet.com/superscript/9JuMXBFa/native-bazarparande-47035/yn_pub.js?v="+r.getFullYear().toString()+"0"+r.getMonth()+"0"+r.getDate()+"0"+r.getHours(),s=t.createElement("link");s.rel="preload",s.as="script",s.href=c,a.appendChild(s);var l=t.createElement("script");l.async=!0;l.src=c;a.appendChild(l)}(window,document,"yektanet");
+</script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="cat-hero">
+  <div class="container">
+    <h1>راهنمای نگهداری پرندگان زینتی</h1>
+    <p>مقالاتی کاربردی درباره‌ی تغذیه، قفس، بهداشت و رفتار پرندگان زینتی، پیش از خرید بخوانید.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="breadcrumb"><a href="index.html">خانه</a> / <span>راهنمای نگهداری</span></div>
+  <section class="section">
+    <div class="article-grid" id="article-grid"></div>
+  </section>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderHeader('articles');
+  renderFooter();
+  document.getElementById('article-grid').innerHTML = ARTICLES.map(articleCardHtml).join('');
+</script>
+</body>
+</html>
